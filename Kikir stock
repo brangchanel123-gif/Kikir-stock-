@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Kikir</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background: linear-gradient(to bottom,#00b4db,#0083b0);
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+.bubble{
+    position:fixed;
+    bottom:-50px;
+    width:20px;
+    height:20px;
+    background:rgba(255,255,255,0.5);
+    border-radius:50%;
+    animation: float 10s infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(0);}
+    to{transform:translateY(-120vh);}
+}
+
+.sidebar{
+    position:fixed;
+    width:220px;
+    height:100%;
+    background:rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+    color:white;
+    padding:20px;
+}
+
+.logo{
+    text-align:center;
+    font-size:28px;
+    font-weight:bold;
+    margin-bottom:30px;
+}
+
+.menu div{
+    padding:12px;
+    margin:10px 0;
+    background:rgba(255,255,255,0.15);
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.main{
+    margin-left:240px;
+    padding:20px;
+}
+
+.title{
+    color:white;
+    font-size:35px;
+    margin-bottom:20px;
+    text-shadow:2px 2px 5px black;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+}
+
+.card h2{
+    color:#0083b0;
+}
+
+.form{
+    margin-top:25px;
+    background:white;
+    padding:20px;
+    border-radius:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+button{
+    margin-top:10px;
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#ffcc00;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.list{
+    margin-top:20px;
+}
+
+.item{
+    background:white;
+    padding:12px;
+    border-radius:10px;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bubble" style="left:10%;animation-delay:0s;"></div>
+<div class="bubble" style="left:30%;animation-delay:2s;"></div>
+<div class="bubble" style="left:60%;animation-delay:4s;"></div>
+<div class="bubble" style="left:80%;animation-delay:1s;"></div>
+
+<div class="sidebar">
+    <div class="logo">🍍 STOCK KIKIR</div>
+
+    <div class="menu">
+        <div>🏠 Dashboard</div>
+        <div>📦 Stock</div>
+        <div>⭐ Favorit</div>
+        <div>⚙️ Setting</div>
+    </div>
+</div>
+
+<div class="main">
+    <div class="title">🌊 Stock Kikir Dashboard</div>
+
+    <div class="cards">
+        <div class="card">
+            <h2 id="total">0</h2>
+            <p>Total Stock</p>
+        </div>
+
+        <div class="card">
+            <h2>🍍</h2>
+            <p>Bikini Bottom</p>
+        </div>
+
+        <div class="card">
+            <h2>⭐</h2>
+            <p>Favorit</p>
+        </div>
+    </div>
+
+    <div class="form">
+        <h3>Tambah Stock</h3>
+
+        <input type="text" id="nama" placeholder="Nama Barang">
+
+        <button onclick="tambah()">Tambah</button>
+
+        <div class="list" id="list"></div>
+    </div>
+</div>
+
+<script>
+let data = JSON.parse(localStorage.getItem("stock")) || [];
+
+function render(){
+    let list = document.getElementById("list");
+    list.innerHTML="";
+
+    data.forEach((item,index)=>{
+        list.innerHTML += `
+        <div class="item">
+            ${item}
+        </div>`;
+    });
+
+    document.getElementById("total").innerText=data.length;
+
+    localStorage.setItem("stock",JSON.stringify(data));
+}
+
+function tambah(){
+    let nama=document.getElementById("nama").value;
+
+    if(nama!=""){
+        data.push(nama);
+        document.getElementById("nama").value="";
+        render();
+    }
+}
+
+render();
+</script>
+
+</body>
+</html>
